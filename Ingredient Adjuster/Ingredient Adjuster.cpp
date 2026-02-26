@@ -2,51 +2,34 @@
 //
 
 #include <iostream>
+#include <random>
+
+using namespace std;
 
 int main()
 {
-    double ingredient_per_cookie;
-    double required_amount;
-    const double COOKIE = 48;
-    double desiredamount = 32;
-    //Input ingredient amount
-    double sugaramount = 1.5;
-    double butteramount = 1.0;
-    double flouramount = 2.75;
-    //input ingredient per cookie 
-    std::cout << "This program calculates ingredient per cookie\n";
-    std::cout << "Ingredient per cookie then displays to the user" << std::endl;
-    std::cout << "Please divide ingredient amount and 48 here" << std::endl;
+   //Input random number generator
+	std::random_device rd;
+	std::mt19937 gen(rd());
+   std::uniform_int_distribution<> dist(1, 100);
 
-    std::cin >> ingredient_per_cookie;
-    //Ingredient_per_cookie = Ingredient amount / 48
+	//input random numbers
 
-    double sugar_per_cookie = sugaramount / 48; 
-    double butter_per_cookie = butteramount / 48;
-    ingredient_per_cookie = flouramount / 48;
+	int a = dist(gen);
+	int b = dist(gen);
 
-    // Input desiredamount
-    std::cout << "This program calculates required amount\n";
-    std::cout << "Required amount then displays to the user" << std::endl;
-    std::cout << "Please multiply ingredient per cookie and desired amount here" << std::endl;
+	//Generate random numbers
+	std::cout << "First number is: " << a << "\n";
+	std::cout << "Second number is: " << b << "\n";
 
-    std::cin >> required_amount;
-    //Required_amount = ingredient_per_cookie * desiredamount
+	//This program calculates a+b
+	int sum = a + b;
+	std::cin.get();
 
-    double sugar_amount = sugar_per_cookie * desiredamount;
-    double butter_amount = butter_per_cookie * desiredamount;
-    required_amount = ingredient_per_cookie * desiredamount;
+   //Then display approach
+	std::cout << "The sum of a+b is:" << sum << "\n";
 
-    //Output ingredient_per_cookie
-
-    std::cout << "The sugar per cookie in a 48 cookie recipe is" << sugar_per_cookie<<std::endl;
-    std::cout << "The butter per cookie in a 48 cookie recipe is" << butter_per_cookie << std::endl;
-    std::cout << "The ingredient per cookie in a 48 cookie recipe is" << ingredient_per_cookie << std::endl;
-    //Output required_amount
-
-    std::cout << "The sugar amount for 32 cookies is" << sugar_amount << std::endl;
-    std::cout << "The butter amount for 32 cookies is" << butter_amount<<std::endl;
-    std::cout << "The required amount for 32 cookies is" << required_amount<<std::endl;
+	return 0;
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
