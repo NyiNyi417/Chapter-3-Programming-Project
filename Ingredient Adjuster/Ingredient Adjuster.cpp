@@ -2,32 +2,39 @@
 //
 
 #include <iostream>
-#include <random>
+#include <cmath>
+#include <iomanip>
 
 using namespace std;
 
 int main()
 {
-   //Input random number generator
-	std::random_device rd;
-	std::mt19937 gen(rd());
-   std::uniform_int_distribution<> dist(1, 100);
+	// input principal, interest rate, and times compounded
+	int timesCompounded = 0;
 
-	//input random numbers
+	double interestRate = 0.0;
+	double principal = 0.0;
 
-	int a = dist(gen);
-	int b = dist(gen);
+	cout << "Enter the interest rate: ";
+	cin >> interestRate;
 
-	//Generate random numbers
-	std::cout << "First number is: " << a << "\n";
-	std::cout << "Second number is: " << b << "\n";
+	cout << "Enter the balance of your savings account: ";
+	cin >> principal;
 
-	//This program calculates a+b
-	int sum = a + b;
-	std::cin.get();
+	cout << "Enter times compounded during a year: ";
+	cin >> timesCompounded;
+    // put in the calculations
+	double amount = principal * (1 + interestRate / timesCompounded);
 
-   //Then display approach
-	std::cout << "The sum of a+b is:" << sum << "\n";
+	double interest = principal * interestRate;
+	//display results
+	cout << fixed << setprecision(2);
+
+	cout << "Interest Rate:" << interestRate << endl;
+	cout << "Times Compounded: " << timesCompounded << endl;
+	cout << "Principal: $" << principal << endl;
+	cout << "Interest: $" << interest << endl;
+	cout << "Amount in Savings: $" << amount << endl;
 
 	return 0;
 }
